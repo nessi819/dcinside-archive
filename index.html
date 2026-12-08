@@ -1,66 +1,67 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DCINSIDE ARCHIVE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--blue:#293e75;--red:#a5162b;--line:#e4e5e8;--muted:#888}
+:root{--ink:#202124;--muted:#858585;--line:#e4e5e8;--soft:#f6f6f7;--red:#a5162b;--blue:#293e75}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#202124;font:14px Arial,"Malgun Gothic",sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:14px Arial,"Malgun Gothic",sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(16px,calc((100% - 1160px)/2));gap:15px}
-.logo{font-size:24px;font-weight:900;color:var(--blue);text-decoration:none;letter-spacing:-1px}
+a{color:inherit;text-decoration:none}
+.top{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(20px,calc((100% - 1160px)/2));gap:18px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1.5px;color:var(--blue)}
 .logo span{color:#555}
-.topnote{font-size:11px;color:#aaa}
-.topright{margin-left:auto}
-.wrap{max-width:1160px;margin:auto;padding:28px 20px 60px}
-.btn{border:1px solid #d1d3d8;background:#fff;padding:9px 13px;color:#333;border-radius:2px}
-.btn:hover{background:#f6f6f7}
+.topnote{color:#999;font-size:11px}
+.topright{margin-left:auto;display:flex;gap:7px}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 60px}
+.btn{border:1px solid #d1d3d8;background:#fff;color:#333;padding:9px 13px;border-radius:2px}
+.btn:hover{background:#f7f7f8}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.small{padding:6px 9px;font-size:12px}
-.hidden{display:none!important}
-.homehead{margin-bottom:24px}
-.homehead h1{font-size:24px;margin:0}
-.homehead p{font-size:12px;color:#999}
-.homegrid{display:grid;grid-template-columns:220px 1fr;gap:34px;min-height:450px}
-.sidebox{border:1px solid var(--line);padding:16px;min-height:400px}
-.sidebox h3{font-size:13px;color:#777;margin:15px 0 10px}
-.sidebox button{width:100%;margin-bottom:8px}
-.sidehint{font-size:12px;color:#aaa;line-height:1.7;margin-top:15px}
-.listtitle{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.homehead{display:flex;align-items:center;justify-content:space-between;margin:0 0 24px}
+.homehead h1{font-size:24px;letter-spacing:-1px;margin:0}
+.homehead p{color:#999;font-size:12px;margin:7px 0 0}
+.homegrid{display:grid;grid-template-columns:220px 1fr;gap:34px;min-height:500px}
+.sidebox{border:1px solid var(--line);padding:16px;min-height:430px}
+.sidebox h3{font-size:13px;margin:0 0 15px;color:#777}
+.sidebox .btn{width:100%;margin-bottom:8px}
+.sidehint{font-size:12px;color:#aaa;line-height:1.7;margin-top:18px}
+.listtitle{font-size:15px;margin:0 0 13px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gallery-list{display:flex;flex-direction:column}
 .gallery-row{display:flex;align-items:center;gap:12px;padding:15px 12px;border-bottom:1px solid #eee;cursor:pointer}
 .gallery-row:hover{background:#fafafa}
-.state{font-size:10px;color:white;background:#999;padding:4px 6px;min-width:48px;text-align:center}
+.state{font-size:10px;color:#fff;background:#999;padding:4px 6px;min-width:48px;text-align:center}
 .state.active{background:var(--red)}
-.gallery-title{font-size:15px;font-weight:bold}
+.gallery-title{font-size:15px;font-weight:600}
 .gallery-desc{font-size:12px;color:#999;margin-top:5px}
 .rowright{margin-left:auto;color:#aaa;font-size:12px}
-.empty{text-align:center;color:#aaa;padding:55px 10px}
+.empty{padding:65px 10px;text-align:center;color:#aaa}
 .crumb{font-size:12px;color:#888;margin-bottom:15px}
-.ghead{display:flex;align-items:end;border-bottom:2px solid var(--blue);padding-bottom:13px}
-.ghead h1{font-size:24px;margin:0}
+.crumb b{color:#444}
+.ghead{display:flex;align-items:end;border-bottom:2px solid var(--blue);padding-bottom:13px;gap:12px}
+.ghead h1{font-size:24px;letter-spacing:-1px;margin:0}
 .gdesc{font-size:12px;color:#888;margin-top:7px}
-.spacer{flex:1}
-.adminbadge{font-size:11px;color:white;background:#b33;padding:4px 7px}
 .tabs{display:flex;border-bottom:1px solid #cfd3db;margin-top:16px}
-.tabs button{border:1px solid transparent;background:white;padding:10px 18px;color:#666}
+.tabs button{background:white;border:1px solid transparent;padding:10px 18px;color:#666}
 .tabs button.active{border:1px solid #cfd3db;border-bottom-color:white;color:var(--blue);font-weight:bold;margin-bottom:-1px}
 .toolbar{display:flex;align-items:center;gap:7px;margin:16px 0 10px}
+.spacer{flex:1}
 .count{font-size:12px;color:#777}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 th{background:#f7f8fa;border-top:1px solid #aeb7c6;border-bottom:1px solid #d7dce4;padding:10px 5px;color:#555;font-weight:normal}
 td{border-bottom:1px solid #e7e9ed;padding:10px 5px;text-align:center;color:#777;font-size:13px}
 td.subject{text-align:left;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.subject a{color:inherit;text-decoration:none}
 .subject a:hover{color:var(--blue);text-decoration:underline}
-.num{width:7%}.writer{width:18%}.date{width:12%}.views,.likes{width:8%}
+.num{width:7%}.writer{width:17%}.date{width:12%}.views,.likes{width:8%}
 .pagination{display:flex;justify-content:center;gap:5px;margin:22px}
 .pagination button{border:1px solid #ddd;background:white;padding:5px 9px}
-.pagination button.active{color:var(--blue);border-color:var(--blue)}
+.pagination button.active{color:var(--blue);border-color:var(--blue);font-weight:bold}
 .searchbar{display:flex;justify-content:center;gap:5px;margin:18px}
 .searchbar select,.searchbar input{height:32px;border:1px solid #cbd1db;padding:0 8px}
 .searchbar input{width:230px}
@@ -68,15 +69,23 @@ td.subject{text-align:left;color:#222;white-space:nowrap;overflow:hidden;text-ov
 .posthead{padding:18px 12px;border-bottom:1px solid #ddd}
 .posthead h2{font-size:20px;margin:0 0 12px}
 .meta{color:#888;font-size:12px;display:flex;gap:15px;flex-wrap:wrap}
-.postbody{min-height:220px;padding:28px 16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
-.postactions{border-top:1px solid #eee;border-bottom:1px solid #eee;padding:14px;text-align:center}
+.postbody{min-height:240px;padding:28px 16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.postactions{border-top:1px solid #eee;border-bottom:1px solid #eee;padding:14px;display:flex;justify-content:center;gap:8px}
 .comments{margin-top:24px}
 .comments h3{font-size:15px;border-bottom:1px solid #ddd;padding-bottom:10px}
 .comment{padding:12px 5px;border-bottom:1px solid #eee}
+.comment b{margin-right:8px}
 .comment small{color:#999;margin-left:8px}
-.comment p{margin:8px 0 0;white-space:pre-wrap}
-.commentform{display:flex;gap:6px;margin-top:12px}
-.commentform input{flex:1;border:1px solid #ccc;padding:9px;min-width:0}
+.comment p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.comment-replies{margin:10px 0 0 24px;padding-left:13px;border-left:2px solid #e6e8ed}
+.comment.reply{background:#fafafa;padding:10px 9px;margin-top:5px}
+.reply-mark{color:#9a9a9a;margin-right:5px}
+.comment-tools{display:flex;gap:6px;margin-top:8px}
+.commentform{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.commentform input{flex:1;min-width:120px;border:1px solid #ccc;padding:9px}
+.reply-form{margin:9px 0 4px 24px;padding:10px;background:#f7f8fa;border:1px solid #e7e9ed}
+.reply-form input{width:100%;border:1px solid #ccc;padding:8px;margin-bottom:6px}
+.reply-form .reply-actions{display:flex;gap:6px;justify-content:flex-end}
 .editor{border:1px solid #cfd5df;padding:15px;margin-top:15px;background:#fafbfc}
 .editor h3{margin:0 0 12px}
 .field{margin:11px 0}
@@ -90,122 +99,68 @@ td.subject{text-align:left;color:#222;white-space:nowrap;overflow:hidden;text-ov
 .modal input,.modal select{width:100%;padding:10px;border:1px solid #cbd1db}
 .modalfoot{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}
 .footer{border-top:1px solid #eee;margin-top:45px;padding:22px 0;color:#aaa;font-size:11px;text-align:center}
+.hidden{display:none!important}
+.adminbadge{font-size:11px;color:white;background:#b33;padding:3px 6px;border-radius:2px}
 @media(max-width:700px){
- .top{padding:0 12px}.topnote{display:none}
- .wrap{padding:20px 12px 45px}
- .homegrid{grid-template-columns:1fr;gap:18px}
- .sidebox{min-height:0}
- .sidehint{display:none}
- .ghead h1{font-size:20px}
- th,td{font-size:11px;padding:9px 2px}
- .writer{width:20%}.date{width:15%}
- .views,.likes{width:9%}.num{width:8%}
- .toolbar{flex-wrap:wrap}
- .posthead h2{font-size:18px}
- .commentform{flex-wrap:wrap}
+.top{padding:0 12px}.topnote{display:none}
+.wrap{padding:20px 12px 45px}
+.homegrid{grid-template-columns:1fr;gap:18px}
+.sidebox{min-height:0}.sidehint{display:none}
+.ghead h1{font-size:20px}
+th,td{font-size:11px;padding:9px 2px}
+.writer{width:19%}.date{width:15%}.views,.likes{width:9%}.num{width:8%}
+.toolbar{flex-wrap:wrap}.posthead h2{font-size:18px}
+.commentform{flex-wrap:wrap}.commentform input{min-width:40%}
 }
 </style>
 </head>
 <body>
-
 <header class="top">
- <a class="logo" href="#" onclick="goHome();return false">DC<span>INSIDE</span></a>
- <span class="topnote">PERSONAL GALLERY ARCHIVE</span>
- <div class="topright">
-  <button class="btn small" id="adminLoginBtn">관리자 로그인</button>
-  <button class="btn small hidden" id="adminLogoutBtn">로그아웃</button>
- </div>
+<a class="logo" href="#" onclick="goHome();return false">DC<span>INSIDE</span></a>
+<span class="topnote">PERSONAL GALLERY ARCHIVE</span>
+<div class="topright">
+<button class="btn small" id="adminLoginBtn">관리자 로그인</button>
+<button class="btn small hidden" id="adminLogoutBtn">로그아웃</button>
+</div>
 </header>
 
 <main class="wrap">
 <section id="homeView">
- <div class="homehead">
-  <h1>갤러리 아카이브</h1>
-  <p>생성한 갤러리를 모아보고 개별 페이지를 열람합니다.</p>
- </div>
- <div class="homegrid">
-  <aside class="sidebox">
-   <button class="btn primary" id="newGalleryBtn">＋ 새로 만들기</button>
-   <h3>갤러리 상태</h3>
-   <button class="btn" onclick="setHomeFilter('active')">하는중</button>
-   <button class="btn" onclick="setHomeFilter('done')">했던</button>
-   <button class="btn" onclick="setHomeFilter('all')">전체 보기</button>
-   <div class="sidehint">갤러리 생성과 편집은 관리자만 할 수 있습니다. 공유할 때는 각 갤러리의 뷰어 링크를 전달하세요.</div>
-  </aside>
-  <section>
-   <h2 class="listtitle" id="homeListTitle">했던 / 하는중</h2>
-   <div id="galleryList"><div class="empty">갤러리를 불러오는 중...</div></div>
-  </section>
- </div>
+<div class="homehead"><div><h1>갤러리 아카이브</h1><p>생성한 갤러리를 모아보고 개별 페이지를 열람합니다.</p></div></div>
+<div class="homegrid">
+<aside class="sidebox">
+<button class="btn primary" id="newGalleryBtn">＋ 새로 만들기</button>
+<h3>갤러리 상태</h3>
+<button class="btn" onclick="setHomeFilter('active')">하는중</button>
+<button class="btn" onclick="setHomeFilter('done')">했던</button>
+<button class="btn" onclick="setHomeFilter('all')">전체 보기</button>
+<div class="sidehint">갤러리 생성과 편집은 관리자만 할 수 있습니다. 공유할 때는 각 갤러리의 뷰어 링크를 전달하세요.</div>
+</aside>
+<section>
+<h2 class="listtitle" id="homeListTitle">했던 / 하는중</h2>
+<div class="gallery-list" id="galleryList"><div class="empty">갤러리를 불러오는 중...</div></div>
+</section>
+</div>
 </section>
 
 <section id="galleryView" class="hidden">
- <div class="crumb">디시인사이드 갤러리 &gt; <b id="crumbName">갤러리</b></div>
- <div class="ghead">
-  <div><h1 id="galleryName">갤러리</h1><div class="gdesc" id="galleryDesc"></div></div>
-  <div class="spacer"></div><span id="adminBadge" class="adminbadge hidden">ADMIN</span>
- </div>
- <nav class="tabs">
-  <button class="active" data-tab="all">전체글</button>
-  <button data-tab="notice">공지</button>
-  <button data-tab="best">개념글</button>
- </nav>
- <section id="listView">
-  <div class="toolbar">
-   <span class="count" id="postCount">전체글 0</span><div class="spacer"></div>
-   <button class="btn hidden" id="galleryEditBtn">갤러리 설정</button>
-   <button class="btn primary hidden" id="writeBtn">글쓰기</button>
-  </div>
-  <table>
-   <thead><tr><th class="num">번호</th><th>제목</th><th class="writer">글쓴이</th><th class="date">작성일</th><th class="views">조회</th><th class="likes">추천</th></tr></thead>
-   <tbody id="postRows"></tbody>
-  </table>
-  <div class="pagination" id="pagination"></div>
-  <div class="searchbar">
-   <select id="searchType">
-    <option value="all">제목+내용</option><option value="title">제목</option><option value="body">내용</option><option value="writer">글쓴이</option>
-   </select>
-   <input id="searchQuery" placeholder="검색어를 입력하세요">
-   <button class="btn" id="searchBtn">검색</button>
-  </div>
-  <div class="toolbar">
-   <button class="btn small" onclick="goHome()">← 갤러리 목록</button>
-   <div class="spacer"></div>
-   <button class="btn small" id="copyViewerBtn">뷰어 링크 복사</button>
-  </div>
- </section>
- <section id="detailView" class="hidden"></section>
+<div class="crumb">디시인사이드 갤러리 &gt; <b id="crumbName">갤러리</b></div>
+<div class="ghead"><div><h1 id="galleryName">갤러리</h1><div class="gdesc" id="galleryDesc"></div></div><div class="spacer"></div><span id="adminBadge" class="adminbadge hidden">ADMIN</span></div>
+<nav class="tabs"><button class="active" data-tab="all">전체글</button><button data-tab="notice">공지</button><button data-tab="best">개념글</button></nav>
+<section id="listView">
+<div class="toolbar"><span class="count" id="postCount">전체글 0</span><div class="spacer"></div><button class="btn hidden" id="galleryEditBtn">갤러리 설정</button><button class="btn primary hidden" id="writeBtn">글쓰기</button></div>
+<table><thead><tr><th class="num">번호</th><th>제목</th><th class="writer">글쓴이</th><th class="date">작성일</th><th class="views">조회</th><th class="likes">추천</th></tr></thead><tbody id="postRows"></tbody></table>
+<div class="pagination" id="pagination"></div>
+<div class="searchbar"><select id="searchType"><option value="all">제목+내용</option><option value="title">제목</option><option value="body">내용</option><option value="writer">글쓴이</option></select><input id="searchQuery" placeholder="검색어를 입력하세요"><button class="btn" id="searchBtn">검색</button></div>
+<div class="toolbar"><button class="btn small" onclick="goHome()">← 갤러리 목록</button><div class="spacer"></div><button class="btn small" id="copyViewerBtn">뷰어 링크 복사</button></div>
+</section>
+<section id="detailView" class="hidden"></section>
 </section>
 <div class="footer">DCINSIDE STYLE GALLERY ARCHIVE · 개인 제작 아카이브</div>
 </main>
 
-<div class="modalback" id="loginModal">
- <div class="modal">
-  <h3>관리자 인증</h3>
-  <p style="color:#777;font-size:12px">관리자 비밀번호를 입력하세요.</p>
-  <input id="passwordInput" type="password" placeholder="비밀번호" autocomplete="current-password">
-  <div class="modalfoot">
-   <button class="btn" id="cancelLogin">취소</button>
-   <button class="btn primary" id="confirmLogin">확인</button>
-  </div>
-  <p id="loginError" style="color:#b33;font-size:12px"></p>
- </div>
-</div>
-
-<div class="modalback" id="newGalleryModal">
- <div class="modal">
-  <h3>새 갤러리 만들기</h3>
-  <div class="field"><label>갤러리 제목</label><input id="newGalleryName" placeholder="예: 마감기념갤"></div>
-  <div class="field"><label>설명 (선택)</label><input id="newGalleryDesc" placeholder="갤러리 설명"></div>
-  <div class="field"><label>상태</label>
-   <select id="newGalleryStatus"><option value="active">하는중</option><option value="done">했던</option></select>
-  </div>
-  <div class="modalfoot">
-   <button class="btn" id="cancelNewGallery">취소</button>
-   <button class="btn primary" id="confirmNewGallery">만들기</button>
-  </div>
- </div>
-</div>
+<div class="modalback" id="loginModal"><div class="modal"><h3>관리자 인증</h3><p style="color:#777;font-size:12px">관리자 비밀번호를 입력하세요.</p><input id="passwordInput" type="password" placeholder="비밀번호" autocomplete="current-password"><div class="modalfoot"><button class="btn" id="cancelLogin">취소</button><button class="btn primary" id="confirmLogin">확인</button></div><p id="loginError" style="color:#b33;font-size:12px"></p></div></div>
+<div class="modalback" id="newGalleryModal"><div class="modal"><h3>새 갤러리 만들기</h3><div class="field"><label>갤러리 제목</label><input id="newGalleryName" placeholder="예: 마감기념갤"></div><div class="field"><label>설명 (선택)</label><input id="newGalleryDesc" placeholder="갤러리 설명"></div><div class="field"><label>상태</label><select id="newGalleryStatus"><option value="active">하는중</option><option value="done">했던</option></select></div><div class="modalfoot"><button class="btn" id="cancelNewGallery">취소</button><button class="btn primary" id="confirmNewGallery">만들기</button></div></div></div>
 
 <script>
 const SUPABASE_URL="https://xbhuzafsgztzbkrvbkvi.supabase.co";
@@ -213,512 +168,274 @@ const SUPABASE_ANON_KEY="sb_publishable_UVtutwXSMgOKDrZ6lPapZQ_r_4tK114";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let galleries=[],posts=[],comments=[];
-let isAdmin=false,activeGallery=null,currentPost=null;
-let currentTab="all",currentPage=1,homeFilter="all";
-let viewerMode=new URLSearchParams(location.search).get("view")==="1";
+let replyingTo=null;
+let isAdmin=false,activeGallery=null,currentPost=null,currentTab="all",currentPage=1,homeFilter="all";
 let searchState={q:"",type:"all"};
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const adminPw=()=>sessionStorage.getItem("adminPassword")||"";
-const toast=s=>alert(s);
-
-function dateShort(s){
- if(!s)return "";
- let d=new Date(s+"T00:00:00");
- if(Number.isNaN(d.getTime()))d=new Date(s);
- return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
-}
+function toast(s){alert(s)}
+function dateShort(s){if(!s)return "";let d=new Date(s+"T00:00:00");if(Number.isNaN(d.getTime()))d=new Date(s);return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;}
 
 async function api(action,data={}){
- const {data:result,error}=await sb.functions.invoke("admin-api",{body:{action,...data}});
- if(error)throw error;
- if(result?.error)throw new Error(result.error);
- return result;
+const {data:r,error}=await sb.functions.invoke("admin-api",{body:{action,...data}});
+if(error)throw error;
+if(r?.error)throw Error(r.error);
+return r;
 }
-
 function randomIp(){
- const formats=[[2,3],[3,2],[2,2]];
- const f=formats[Math.floor(Math.random()*formats.length)];
- const part=n=>String(Math.floor(Math.random()*(n===2?90:900))+(n===2?10:100));
- return part(f[0])+"."+part(f[1]);
+const formats=[[2,3],[3,2],[2,2]],f=formats[Math.floor(Math.random()*formats.length)];
+const part=n=>String(Math.floor(Math.random()*(n===2?90:900))+(n===2?10:100));
+return part(f[0])+"."+part(f[1]);
 }
-
-function writerWithIp(name,oldIp){
- return {writer:(name||"ㅇㅇ").trim()||"ㅇㅇ",writer_ip:oldIp||randomIp()};
+function writerWithIp(name,existingIp){
+const n=(name||"ㅇㅇ").trim()||"ㅇㅇ";
+return {writer:n,writer_ip:existingIp||randomIp()};
 }
-
-function viewerUrl(id){
- return location.origin+location.pathname+"?gallery="+encodeURIComponent(id)+"&view=1";
-}
-
-function galleryIdFromUrl(){
- return new URLSearchParams(location.search).get("gallery");
-}
-
-function requireAdmin(){
- if(viewerMode){toast("뷰어 전용 링크에서는 수정할 수 없습니다.");return false;}
- if(!isAdmin){
-  $("loginModal").style.display="flex";
-  $("passwordInput").focus();
-  return false;
- }
- return true;
-}
+function isViewerLink(){return new URLSearchParams(location.search).get("view")==="1";}
+function galleryIdFromUrl(){return new URLSearchParams(location.search).get("gallery");}
+function viewerUrl(id){return location.origin+location.pathname+"?gallery="+encodeURIComponent(id)+"&view=1";}
 
 async function loadGalleries(){
- try{
-  const r=await api("list_galleries");
-  galleries=r.galleries||[];
- }catch(e){
-  galleries=[];
-  toast("갤러리 목록을 불러오지 못했습니다: "+e.message);
- }
- renderGalleries();
+try{const r=await api("list_galleries");galleries=r.galleries||[];}
+catch(e){console.error(e);galleries=[];toast("갤러리 목록을 불러오지 못했습니다.\n다중 갤러리용 admin-api 업데이트가 필요합니다: "+e.message);}
+renderGalleries();
 }
-
 function renderGalleries(){
- const list=galleries.filter(g=>homeFilter==="all"||g.status===homeFilter);
- $("homeListTitle").textContent=homeFilter==="active"?"하는중":homeFilter==="done"?"했던":"했던 / 하는중";
- $("galleryList").innerHTML=list.length?list.map(g=>`
-  <div class="gallery-row" onclick="openGallery('${esc(g.id)}')">
-   <span class="state ${g.status==="active"?"active":""}">${g.status==="active"?"하는중":"했던"}</span>
-   <div><div class="gallery-title">${esc(g.name)}</div><div class="gallery-desc">${esc(g.description||"")}</div></div>
-   <span class="rowright">${g.post_count||0}개 게시물　›</span>
-  </div>`).join(""):'<div class="empty">아직 생성된 갤러리가 없습니다.</div>';
-
- $("adminLoginBtn").classList.toggle("hidden",isAdmin||viewerMode);
- $("adminLogoutBtn").classList.toggle("hidden",!isAdmin||viewerMode);
- $("newGalleryBtn").classList.toggle("hidden",viewerMode);
+const list=galleries.filter(g=>homeFilter==="all"||g.status===homeFilter);
+$("homeListTitle").textContent=homeFilter==="active"?"하는중":homeFilter==="done"?"했던":"했던 / 하는중";
+$("galleryList").innerHTML=list.length?list.map(g=>`<div class="gallery-row" onclick="openGallery('${esc(g.id)}')"><span class="state ${g.status==="active"?"active":""}">${g.status==="active"?"하는중":"했던"}</span><div><div class="gallery-title">${esc(g.name)}</div><div class="gallery-desc">${esc(g.description||"")}</div></div><span class="rowright">${g.post_count||0}개 게시물　›</span></div>`).join(""):'<div class="empty">아직 생성된 갤러리가 없습니다.</div>';
+$("adminLoginBtn").classList.toggle("hidden",isAdmin||isViewerLink());
+$("adminLogoutBtn").classList.toggle("hidden",!isAdmin||isViewerLink());
+$("newGalleryBtn").classList.toggle("hidden",isViewerLink());
 }
-
 function setHomeFilter(v){homeFilter=v;renderGalleries()}
 
 async function openGallery(id){
- activeGallery=galleries.find(g=>String(g.id)===String(id));
- if(!activeGallery){
-  try{
-   const r=await api("get_gallery",{gallery_id:id});
-   activeGallery=r.gallery;
-  }catch(e){toast("갤러리를 찾을 수 없습니다: "+e.message);return;}
- }
- currentPost=null;currentTab="all";currentPage=1;searchState={q:"",type:"all"};
- history.pushState({},"","?gallery="+encodeURIComponent(activeGallery.id)+(viewerMode?"&view=1":""));
- $("homeView").classList.add("hidden");
- $("galleryView").classList.remove("hidden");
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="all"));
- $("galleryName").textContent=activeGallery.name;
- $("crumbName").textContent=activeGallery.name;
- $("galleryDesc").textContent=activeGallery.description||"";
- await loadPosts();
- renderGallery();
+activeGallery=galleries.find(g=>String(g.id)===String(id));
+if(!activeGallery){try{const r=await api("get_gallery",{gallery_id:id});activeGallery=r.gallery;}catch(e){toast("갤러리를 찾을 수 없습니다.");return;}}
+currentPost=null;currentTab="all";currentPage=1;searchState={q:"",type:""};
+history.pushState({}, "", "?gallery="+encodeURIComponent(activeGallery.id)+"&view="+(isViewerLink()?"1":"0"));
+$("homeView").classList.add("hidden");$("galleryView").classList.remove("hidden");
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="all"));
+$("galleryName").textContent=activeGallery.name;
+$("crumbName").textContent=activeGallery.name;
+$("galleryDesc").textContent=activeGallery.description||"";
+await loadPosts();renderGallery();
 }
-
 async function loadPosts(){
- try{
-  const r=await api("list_posts",{gallery_id:activeGallery.id});
-  posts=r.posts||[];
- }catch(e){
-  posts=[];
-  toast("게시글을 불러오지 못했습니다: "+e.message);
- }
+try{const r=await api("list_posts",{gallery_id:activeGallery.id});posts=r.posts||[];}
+catch(e){posts=[];toast("게시글을 불러오지 못했습니다: "+e.message);}
 }
-
 function renderGallery(){
- const canEdit=isAdmin&&!viewerMode;
- $("adminBadge").classList.toggle("hidden",!canEdit);
- $("galleryEditBtn").classList.toggle("hidden",!canEdit);
- $("writeBtn").classList.toggle("hidden",!canEdit);
- $("copyViewerBtn").classList.toggle("hidden",viewerMode);
-
- if(currentPost){renderDetail();return;}
- $("listView").classList.remove("hidden");
- $("detailView").classList.add("hidden");
-
- let filtered=posts.filter(p=>{
-  if(currentTab==="notice"&&!p.is_notice)return false;
-  if(currentTab==="best"&&!p.is_best)return false;
-  const q=searchState.q.toLowerCase();
-  if(!q)return true;
-  const vals=searchState.type==="title"?[p.title]:
-   searchState.type==="body"?[p.body]:
-   searchState.type==="writer"?[p.writer]:[p.title,p.body,p.writer];
-  return vals.some(v=>String(v||"").toLowerCase().includes(q));
- });
-
- $("postCount").textContent="전체글 "+filtered.length;
- const pages=Math.max(1,Math.ceil(filtered.length/20));
- currentPage=Math.min(currentPage,pages);
- const slice=filtered.slice((currentPage-1)*20,currentPage*20);
-
- $("postRows").innerHTML=slice.length?slice.map((p,i)=>`
-  <tr>
-   <td>${p.is_notice?'<b style="color:#293e75">공지</b>':filtered.length-(currentPage-1)*20-i}</td>
-   <td class="subject"><a href="#" onclick="openPost('${esc(p.id)}');return false">${esc(p.title)}</a></td>
-   <td>${esc(p.writer||"ㅇㅇ")} <span style="color:#999">(${esc(p.writer_ip||"")})</span></td>
-   <td>${dateShort(p.display_date||p.created_at)}</td>
-   <td>${p.views||0}</td><td>${p.likes||0}</td>
-  </tr>`).join(""):'<tr><td colspan="6" class="empty">등록된 게시글이 없습니다.</td></tr>';
-
- $("pagination").innerHTML=Array.from({length:pages},(_,i)=>`
-  <button class="${i+1===currentPage?"active":""}" onclick="currentPage=${i+1};renderGallery()">${i+1}</button>`).join("");
-}
-
-async function openPost(id){
- currentPost=posts.find(p=>String(p.id)===String(id));
- if(!currentPost)return;
- try{
-  const r=await api("view_post",{id});
-  if(r.post)currentPost=r.post;
- }catch(e){}
- await loadComments(id);
- renderDetail();
-}
-
-async function loadComments(postId){
- try{
-  const r=await api("list_comments",{post_id:postId});
-  comments=r.comments||[];
- }catch(e){comments=[];}
-}
-
-function renderDetail(){
- $("listView").classList.add("hidden");
- $("detailView").classList.remove("hidden");
- const p=currentPost;
- const canEdit=isAdmin&&!viewerMode;
-
- $("detailView").innerHTML=`
-  <div class="toolbar">
-   <button class="btn" onclick="goList()">목록</button>
-   <div class="spacer"></div>
-   ${canEdit?`<button class="btn" onclick="editPost('${esc(p.id)}')">수정</button><button class="btn" onclick="deletePost('${esc(p.id)}')">삭제</button>`:""}
-  </div>
-  <article class="post">
-   <div class="posthead">
-    <h2>${esc(p.title)}</h2>
-    <div class="meta">
-     <span>${esc(p.writer||"ㅇㅇ")} (${esc(p.writer_ip||"")})</span>
-     <span>${dateShort(p.display_date||p.created_at)}</span>
-     <span>조회 ${p.views||0}</span>
-     <span>추천 ${p.likes||0}</span>
-    </div>
-   </div>
-   <div class="postbody">${esc(p.body||"")}</div>
-   <div class="postactions">
-    ${viewerMode?`<span class="count">추천 ${p.likes||0}</span>`:`<button class="btn" onclick="likePost('${esc(p.id)}')">추천 ${p.likes||0}</button>`}
-   </div>
-  </article>
-  <section class="comments">
-   <h3>댓글 ${comments.length}</h3>
-   <div id="commentList">
-    ${comments.length?comments.map(c=>`
-     <div class="comment">
-      <b>${esc(c.writer||"ㅇㅇ")} <span style="font-weight:normal;color:#999">(${esc(c.writer_ip||"")})</span></b>
-      <small>${dateShort(c.created_at)}</small>
-      <p>${esc(c.body)}</p>
-      ${canEdit?`<button class="btn small" onclick="deleteComment('${esc(c.id)}')">삭제</button>`:""}
-     </div>`).join(""):'<div class="empty">등록된 댓글이 없습니다.</div>'}
-   </div>
-   ${canEdit?`
-    <div class="commentform">
-     <input id="commentWriter" placeholder="작성자" value="관리자">
-     <input id="commentBody" placeholder="댓글 내용">
-     <button class="btn primary" onclick="saveComment()">등록</button>
-    </div>`:""}
-  </section>`;
-}
-
-function goList(){
- currentPost=null;
- renderGallery();
-}
-
-function goHome(){
- activeGallery=null;currentPost=null;
- history.pushState({},"",location.pathname);
- $("galleryView").classList.add("hidden");
- $("homeView").classList.remove("hidden");
- loadGalleries();
-}
-
-function showEditor(title,fields,saveLabel,saveFn){
- const host=currentPost?$("detailView"):$("listView");
- document.querySelectorAll(".editor").forEach(x=>x.remove());
- host.insertAdjacentHTML("beforeend",`
-  <div class="editor">
-   <h3>${title}</h3>
-   ${fields}
-   <div style="display:flex;gap:7px;justify-content:flex-end">
-    <button class="btn" onclick="this.closest('.editor').remove()">취소</button>
-    <button class="btn primary" id="editorSave">${saveLabel}</button>
-   </div>
-  </div>`);
- $("editorSave").onclick=saveFn;
-}
-
-function dateInputFields(selected=""){
- return `<div class="field">
-  <label>게시물 날짜</label>
-  <input type="date" id="eDate" value="${esc(selected||new Date().toISOString().slice(0,10))}">
-  <small>처음 게시물 작성 시 날짜를 지정합니다. 이후 5개 게시물마다 새 날짜를 선택할 수 있습니다. 이전 날짜를 다시 선택해도 됩니다.</small>
- </div>`;
-}
-
-function editPost(id=null){
- if(!requireAdmin())return;
- const p=id?posts.find(x=>String(x.id)===String(id)):
-  {title:"",body:"",writer:"ㅇㅇ",is_notice:false,is_best:false,display_date:""};
- const isNew=!id;
- const needDate=isNew&&(posts.length===0||posts.length%5===0);
-
- const fields=`
-  <div class="field"><label>제목</label><input id="eTitle" value="${esc(p.title)}"></div>
-  <div class="field"><label>작성자 닉네임</label><input id="eWriter" value="${esc(p.writer||"ㅇㅇ")}"><small>저장 시 표시용 가상 IP가 자동 생성됩니다.</small></div>
-  <div class="field"><label>본문</label><textarea id="eBody">${esc(p.body)}</textarea></div>
-  ${isNew?`
-   <div class="field">
-    <label>${needDate?"새 날짜 지정":"현재 날짜 묶음"}</label>
-    ${needDate?dateInputFields(activeGallery.current_display_date):
-    `<input type="text" value="${esc(activeGallery.current_display_date||"첫 게시물 날짜를 먼저 지정해 주세요")}" disabled><small>게시글 5개 단위로 날짜를 변경할 수 있습니다.</small>`}
-   </div>`:dateInputFields(p.display_date)}
-  <label><input type="checkbox" id="eNotice" ${p.is_notice?"checked":""}> 공지글</label>
-  　<label><input type="checkbox" id="eBest" ${p.is_best?"checked":""}> 개념글</label>`;
-
- showEditor(isNew?"새 게시글 작성":"게시글 수정",fields,"저장",async()=>{
-  const name=$("eWriter").value.trim()||"ㅇㅇ";
-  const who=writerWithIp(name,p.writer_ip);
-  const displayDate=isNew?(needDate?$("eDate").value:activeGallery.current_display_date):$("eDate").value;
-
-  if(!displayDate)return toast("게시물 날짜를 지정해 주세요.");
-
-  const data={
-   id:id||null,
-   gallery_id:activeGallery.id,
-   title:$("eTitle").value.trim(),
-   writer:who.writer,
-   writer_ip:who.writer_ip,
-   body:$("eBody").value,
-   display_date:displayDate,
-   is_notice:$("eNotice").checked,
-   is_best:$("eBest").checked
-  };
-
-  if(!data.title)return toast("제목을 입력해 주세요.");
-
-  try{
-   await api("save_post",{password:adminPw(),post:data});
-   await loadPosts();
-   currentPost=id?posts.find(x=>String(x.id)===String(id)):null;
-   renderGallery();
-  }catch(e){toast("저장 실패: "+e.message);}
- });
-}
-
-async function deletePost(id){
- if(!requireAdmin()||!confirm("이 게시글을 삭제할까요?"))return;
- try{
-  await api("delete_post",{password:adminPw(),id});
-  currentPost=null;
-  await loadPosts();
-  renderGallery();
- }catch(e){toast("삭제 실패: "+e.message);}
-}
-
-async function likePost(id){
- try{
-  await api("like_post",{id});
-  await loadPosts();
-  currentPost=posts.find(p=>String(p.id)===String(id));
-  await loadComments(id);
-  renderDetail();
- }catch(e){toast("추천 처리에 실패했습니다.");}
-}
-
-async function saveComment(){
- if(!requireAdmin())return;
- const body=$("commentBody").value.trim();
- if(!body)return;
- const who=writerWithIp($("commentWriter").value.trim()||"ㅇㅇ");
- try{
-  await api("save_comment",{
-   password:adminPw(),
-   comment:{
-    post_id:currentPost.id,
-    gallery_id:activeGallery.id,
-    writer:who.writer,
-    writer_ip:who.writer_ip,
-    body
-   }
-  });
-  await loadComments(currentPost.id);
-  renderDetail();
- }catch(e){toast("댓글 등록 실패: "+e.message);}
-}
-
-async function deleteComment(id){
- if(!requireAdmin())return;
- try{
-  await api("delete_comment",{password:adminPw(),id});
-  await loadComments(currentPost.id);
-  renderDetail();
- }catch(e){toast("삭제 실패: "+e.message);}
-}
-
-function editGallery(){
- if(!requireAdmin())return;
- const fields=`
-  <div class="field"><label>갤러리 이름</label><input id="gName" value="${esc(activeGallery.name)}"></div>
-  <div class="field"><label>갤러리 설명</label><input id="gDesc" value="${esc(activeGallery.description||"")}"></div>
-  <div class="field"><label>상태</label>
-   <select id="gStatus">
-    <option value="active" ${activeGallery.status==="active"?"selected":""}>하는중</option>
-    <option value="done" ${activeGallery.status==="done"?"selected":""}>했던</option>
-   </select>
-  </div>`;
-
- showEditor("갤러리 설정",fields,"저장",async()=>{
-  try{
-   await api("update_gallery",{
-    password:adminPw(),
-    gallery:{
-     id:activeGallery.id,
-     name:$("gName").value.trim(),
-     description:$("gDesc").value,
-     status:$("gStatus").value
-    }
-   });
-   const id=activeGallery.id;
-   await loadGalleries();
-   activeGallery=galleries.find(g=>String(g.id)===String(id))||activeGallery;
-   $("galleryName").textContent=activeGallery.name;
-   $("crumbName").textContent=activeGallery.name;
-   $("galleryDesc").textContent=activeGallery.description||"";
-   document.querySelector(".editor")?.remove();
-  }catch(e){toast("저장 실패: "+e.message);}
- });
-}
-
-$("adminLoginBtn").onclick=()=>{
- if(viewerMode)return;
- $("loginModal").style.display="flex";
- $("passwordInput").focus();
-};
-
-$("adminLogoutBtn").onclick=()=>{
- isAdmin=false;
- sessionStorage.removeItem("adminPassword");
- renderGalleries();
- if(activeGallery)renderGallery();
-};
-
-$("cancelLogin").onclick=()=>$("loginModal").style.display="none";
-
-$("confirmLogin").onclick=async()=>{
- const pw=$("passwordInput").value;
- try{
-  const r=await api("verify_password",{password:pw});
-  if(!r.ok)throw new Error("비밀번호가 올바르지 않습니다.");
-  isAdmin=true;
-  sessionStorage.setItem("adminPassword",pw);
-  $("loginModal").style.display="none";
-  $("passwordInput").value="";
-  $("loginError").textContent="";
-  renderGalleries();
-  if(activeGallery)renderGallery();
- }catch(e){
-  $("loginError").textContent="비밀번호를 확인해 주세요.";
- }
-};
-
-$("passwordInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")$("confirmLogin").click();
+const canEdit=isAdmin&&!isViewerLink();
+$("adminBadge").classList.toggle("hidden",!canEdit);
+$("galleryEditBtn").classList.toggle("hidden",!canEdit);
+$("writeBtn").classList.toggle("hidden",!canEdit);
+if(currentPost){renderDetail();return;}
+$("listView").classList.remove("hidden");$("detailView").classList.add("hidden");
+let filtered=posts.filter(p=>{
+if(currentTab==="notice"&&!p.is_notice)return false;
+if(currentTab==="best"&&!p.is_best)return false;
+const q=searchState.q.toLowerCase();if(!q)return true;
+const vals=searchState.type==="title"?[p.title]:searchState.type==="body"?[p.body]:searchState.type==="writer"?[p.writer]:[p.title,p.body,p.writer];
+return vals.some(v=>String(v||"").toLowerCase().includes(q));
 });
+$("postCount").textContent="전체글 "+filtered.length;
+const pages=Math.max(1,Math.ceil(filtered.length/20));currentPage=Math.min(currentPage,pages);
+const slice=filtered.slice((currentPage-1)*20,currentPage*20);
+$("postRows").innerHTML=slice.length?slice.map((p,i)=>`<tr class="${p.is_notice?'notice':''}"><td>${p.is_notice?'<b style="color:#293e75">공지</b>':filtered.length-(currentPage-1)*20-i}</td><td class="subject"><a href="#" onclick="openPost('${esc(p.id)}');return false">${esc(p.title)} <span style="color:#999">[${p.comment_count||0}]</span></a></td><td>${esc(p.writer||"ㅇㅇ")} <span style="color:#999">(${esc(p.writer_ip||"")})</span></td><td>${dateShort(p.display_date||p.created_at)}</td><td>${p.views||0}</td><td>${p.likes||0}</td></tr>`).join(""):'<tr><td colspan="6" class="empty">등록된 게시글이 없습니다.</td></tr>';
+$("pagination").innerHTML=Array.from({length:pages},(_,i)=>`<button class="${i+1===currentPage?'active':''}" onclick="currentPage=${i+1};renderGallery()">${i+1}</button>`).join("");
+}
+async function openPost(id){
+currentPost=posts.find(p=>String(p.id)===String(id));if(!currentPost)return;
+try{await api("view_post",{gallery_id:activeGallery.id,id});currentPost.views=(currentPost.views||0)+1;}catch(e){}
+await loadComments(id);renderDetail();
+}
+async function loadComments(postId){
+try{const r=await api("list_comments",{gallery_id:activeGallery.id,post_id:postId});comments=r.comments||[];}
+catch(e){comments=[];}
+}
 
-$("newGalleryBtn").onclick=()=>{
- if(!requireAdmin())return;
- $("newGalleryModal").style.display="flex";
+// 기존 Supabase 테이블을 그대로 사용하기 위해 답글의 부모 ID를 본문 앞에 메타데이터로 저장합니다.
+const REPLY_MARKER="[[[reply-to:";
+function unpackComment(c){
+const raw=String(c.body||"");
+const m=raw.match(/^\[\[\[reply-to:([^\]]+)\]\]\]\n?/);
+return {...c,parentId:m?m[1]:null,displayBody:m?raw.slice(m[0].length):raw};
+}
+function renderCommentItem(c,isReply=false){
+const x=unpackComment(c);
+return `<div class="comment ${isReply?'reply':''}">
+<b>${isReply?'<span class="reply-mark">↳</span>':''}${esc(x.writer||"ㅇㅇ")} <span style="font-weight:normal;color:#999">(${esc(x.writer_ip||"")})</span></b>
+<small>${dateShort(x.display_date||x.created_at)}</small>
+<p>${esc(x.displayBody)}</p>
+${(isAdmin&&!isViewerLink())?`<div class="comment-tools">${!isReply?`<button class="btn small" onclick="replyToComment('${esc(x.id)}')">답글</button>`:""}<button class="btn small" onclick="deleteComment('${esc(x.id)}')">삭제</button></div>`:""}
+${!isReply&&replyingTo===String(x.id)?`<div class="reply-form">
+<input id="replyWriter" placeholder="작성자" value="관리자">
+<input id="replyBody" placeholder="답글 내용을 입력하세요" onkeydown="if(event.key==='Enter')saveComment('${esc(x.id)}')">
+<div class="reply-actions"><button class="btn small" onclick="cancelReply()">취소</button><button class="btn primary small" onclick="saveComment('${esc(x.id)}')">답글 등록</button></div>
+</div>`:""}
+</div>`;
+}
+function renderDetail(){
+$("listView").classList.add("hidden");$("detailView").classList.remove("hidden");
+const p=currentPost;
+const unpacked=comments.map(unpackComment);
+const roots=unpacked.filter(c=>!c.parentId);
+const replies=unpacked.filter(c=>c.parentId);
+const commentHtml=roots.map(root=>{
+const children=replies.filter(r=>String(r.parentId)===String(root.id));
+return renderCommentItem(root,false)+(children.length?`<div class="comment-replies">${children.map(r=>renderCommentItem(r,true)).join("")}</div>`:"");
+}).join("");
+const orphanReplies=replies.filter(r=>!roots.some(root=>String(root.id)===String(r.parentId)));
+$("detailView").innerHTML=`<div class="toolbar"><button class="btn" onclick="goList()">목록</button><div class="spacer"></div>${(isAdmin&&!isViewerLink())?`<button class="btn" onclick="editPost('${esc(p.id)}')">수정</button><button class="btn" onclick="deletePost('${esc(p.id)}')">삭제</button>`:""}</div>
+<article class="post"><div class="posthead"><h2>${esc(p.title)}</h2><div class="meta"><span>${esc(p.writer||"ㅇㅇ")} (${esc(p.writer_ip||"")})</span><span>${dateShort(p.display_date||p.created_at)}</span><span>조회 ${p.views||0}</span><span>추천 ${p.likes||0}</span></div></div><div class="postbody">${esc(p.body||"")}</div><div class="postactions"><button class="btn" onclick="likePost('${esc(p.id)}')">추천 ${p.likes||0}</button></div></article>
+<section class="comments"><h3>댓글 ${comments.length}</h3>
+<div id="commentList">${comments.length?commentHtml+orphanReplies.map(r=>renderCommentItem(r,true)).join(""):'<div class="empty">등록된 댓글이 없습니다.</div>'}</div>
+${(isAdmin&&!isViewerLink())?'<div class="commentform"><input id="commentWriter" placeholder="작성자" value="관리자"><input id="commentBody" placeholder="댓글 내용" onkeydown="if(event.key===\'Enter\')saveComment()"><button class="btn primary" onclick="saveComment()">등록</button></div>':""}
+</section>`;
+}
+function replyToComment(id){
+if(!requireAdmin())return;
+replyingTo=String(id);renderDetail();
+document.getElementById("replyBody")?.focus();
+}
+function cancelReply(){replyingTo=null;renderDetail()}
+
+function goList(){currentPost=null;replyingTo=null;renderGallery()}
+function goHome(){
+activeGallery=null;currentPost=null;
+history.pushState({},"",location.pathname);
+$("galleryView").classList.add("hidden");
+$("homeView").classList.remove("hidden");
+loadGalleries();
+}
+function requireAdmin(){
+if(isViewerLink()){toast("뷰어 링크에서는 수정할 수 없습니다.");return false;}
+if(!isAdmin){$("loginModal").style.display="flex";$("passwordInput").focus();return false;}
+return true;
+}
+function showEditor(title,fields,saveLabel,saveFn){
+const host=currentPost?$("detailView"):$("listView");
+document.querySelectorAll(".editor").forEach(x=>x.remove());
+host.insertAdjacentHTML("beforeend",`<div class="editor"><h3>${title}</h3>${fields}<div style="display:flex;gap:7px;justify-content:flex-end"><button class="btn" onclick="this.closest('.editor').remove()">취소</button><button class="btn primary" id="editorSave">${saveLabel}</button></div></div>`);
+$("editorSave").onclick=saveFn;
+}
+function dateInputFields(selected=""){
+return `<div class="field"><label>게시물 날짜</label><input type="date" id="eDate" value="${esc(selected||new Date().toISOString().slice(0,10))}"><small>처음 게시물 작성 시 날짜를 지정합니다. 게시물 5개마다 새 날짜를 지정할 수 있으며, 이전 날짜를 다시 선택해도 됩니다.</small></div>`;
+}
+function editPost(id=null){
+if(!requireAdmin())return;
+const p=id?posts.find(x=>String(x.id)===String(id)):{title:"",body:"",writer:"ㅇㅇ",is_notice:false,is_best:false,display_date:""};
+const isNew=!id;
+const needDate=isNew&&(posts.length===0||posts.length%5===0);
+let fields=`<div class="field"><label>제목</label><input id="eTitle" value="${esc(p.title)}"></div>
+<div class="field"><label>작성자 닉네임</label><input id="eWriter" value="${esc(p.writer||"ㅇㅇ")}"><small>저장할 때 표시용 IP가 자동 생성됩니다.</small></div>
+<div class="field"><label>본문</label><textarea id="eBody">${esc(p.body)}</textarea></div>
+${isNew?`<div class="field"><label>${needDate?"날짜 지정":"현재 날짜 묶음"}</label>${needDate?dateInputFields(activeGallery.current_display_date):`<input type="text" value="${esc(activeGallery.current_display_date||"첫 게시물 날짜를 먼저 지정해 주세요")}" disabled><small>날짜 변경은 게시물 5개 단위로 가능합니다.</small>`}</div>`:dateInputFields(p.display_date)}
+<label><input type="checkbox" id="eNotice" ${p.is_notice?"checked":""}> 공지글</label>　<label><input type="checkbox" id="eBest" ${p.is_best?"checked":""}> 개념글</label>`;
+showEditor(isNew?"새 게시글 작성":"게시글 수정",fields,"저장",async()=>{
+const name=$("eWriter").value.trim()||"ㅇㅇ";
+const generated=writerWithIp(name,p.writer_ip);
+const displayDate=isNew?(needDate?$("eDate").value:activeGallery.current_display_date):$("eDate").value;
+if(!displayDate)return toast("게시물 날짜를 지정해 주세요.");
+const data={id:id||null,gallery_id:activeGallery.id,title:$("eTitle").value.trim(),writer:generated.writer,writer_ip:generated.writer_ip,body:$("eBody").value,display_date:displayDate,is_notice:$("eNotice").checked,is_best:$("eBest").checked};
+if(!data.title)return toast("제목을 입력해 주세요.");
+if(isNew&&needDate)data.start_new_date_batch=true;
+try{await api("save_post",{password:adminPw(),post:data});await loadPosts();currentPost=id?posts.find(x=>String(x.id)===String(id)):null;renderGallery();}
+catch(e){toast("저장 실패: "+e.message);}
+});
+}
+async function deletePost(id){
+if(!requireAdmin()||!confirm("이 게시글을 삭제할까요?"))return;
+try{await api("delete_post",{password:adminPw(),gallery_id:activeGallery.id,id});currentPost=null;await loadPosts();renderGallery();}
+catch(e){toast("삭제 실패: "+e.message);}
+}
+async function likePost(id){
+try{await api("like_post",{gallery_id:activeGallery.id,id});await loadPosts();currentPost=posts.find(p=>String(p.id)===String(id));await loadComments(id);renderDetail();}
+catch(e){toast("추천 처리에 실패했습니다.");}
+}
+async function saveComment(parentId=null){
+if(!requireAdmin())return;
+const isReply=!!parentId;
+const body=$(isReply?"replyBody":"commentBody")?.value.trim();
+if(!body)return;
+const name=$(isReply?"replyWriter":"commentWriter")?.value.trim()||"ㅇㅇ";
+const who=writerWithIp(name);
+// 부모 댓글 ID를 기존 댓글 본문에 메타데이터로 넣어 별도 DB 컬럼 없이 저장합니다.
+const storedBody=isReply?REPLY_MARKER+String(parentId)+"]]]\n"+body:body;
+try{
+await api("save_comment",{password:adminPw(),gallery_id:activeGallery.id,comment:{post_id:currentPost.id,writer:who.writer,writer_ip:who.writer_ip,body:storedBody,display_date:currentPost.display_date}});
+replyingTo=null;
+await loadComments(currentPost.id);
+renderDetail();
+}catch(e){toast("댓글 등록 실패: "+e.message);}
+}
+async function deleteComment(id){
+if(!requireAdmin())return;
+try{await api("delete_comment",{password:adminPw(),gallery_id:activeGallery.id,id});await loadComments(currentPost.id);renderDetail();}
+catch(e){toast("삭제 실패: "+e.message);}
+}
+function editGallery(){
+if(!requireAdmin())return;
+showEditor("갤러리 설정",`<div class="field"><label>갤러리 이름</label><input id="gName" value="${esc(activeGallery.name)}"></div><div class="field"><label>갤러리 설명</label><input id="gDesc" value="${esc(activeGallery.description||"")}"></div><div class="field"><label>상태</label><select id="gStatus"><option value="active" ${activeGallery.status==="active"?"selected":""}>하는중</option><option value="done" ${activeGallery.status==="done"?"selected":""}>했던</option></select></div>`,"저장",async()=>{
+try{
+await api("update_gallery",{password:adminPw(),gallery:{id:activeGallery.id,name:$("gName").value.trim(),description:$("gDesc").value,status:$("gStatus").value}});
+await loadGalleries();
+activeGallery=galleries.find(g=>String(g.id)===String(activeGallery.id))||activeGallery;
+$("galleryName").textContent=activeGallery.name;
+$("crumbName").textContent=activeGallery.name;
+$("galleryDesc").textContent=activeGallery.description||"";
+document.querySelector(".editor")?.remove();
+}catch(e){toast("저장 실패: "+e.message);}
+});
+}
+$("adminLoginBtn").onclick=()=>{$("loginModal").style.display="flex";$("passwordInput").focus()};
+$("adminLogoutBtn").onclick=()=>{isAdmin=false;sessionStorage.removeItem("adminPassword");renderGalleries();if(activeGallery)renderGallery()};
+$("cancelLogin").onclick=()=>$("loginModal").style.display="none";
+$("confirmLogin").onclick=async()=>{
+const pw=$("passwordInput").value;
+try{
+const r=await api("verify_password",{password:pw});
+if(!r.ok)throw Error("비밀번호가 올바르지 않습니다.");
+isAdmin=true;sessionStorage.setItem("adminPassword",pw);
+$("loginModal").style.display="none";$("passwordInput").value="";
+renderGalleries();if(activeGallery)renderGallery();
+}catch(e){$("loginError").textContent="비밀번호를 확인해 주세요.";}
 };
-
+$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("confirmLogin").click()});
+$("newGalleryBtn").onclick=()=>{if(!requireAdmin())return;$("newGalleryModal").style.display="flex"};
 $("cancelNewGallery").onclick=()=>$("newGalleryModal").style.display="none";
-
 $("confirmNewGallery").onclick=async()=>{
- const name=$("newGalleryName").value.trim();
- if(!name)return toast("갤러리 제목을 입력해 주세요.");
- try{
-  const r=await api("create_gallery",{
-   password:adminPw(),
-   gallery:{
-    name,
-    description:$("newGalleryDesc").value.trim(),
-    status:$("newGalleryStatus").value
-   }
-  });
-  $("newGalleryModal").style.display="none";
-  $("newGalleryName").value="";
-  $("newGalleryDesc").value="";
-  await loadGalleries();
-  if(r.gallery)openGallery(r.gallery.id);
- }catch(e){toast("갤러리 생성 실패: "+e.message);}
+const name=$("newGalleryName").value.trim();
+if(!name)return toast("갤러리 제목을 입력해 주세요.");
+try{
+const r=await api("create_gallery",{password:adminPw(),gallery:{name,description:$("newGalleryDesc").value.trim(),status:$("newGalleryStatus").value}});
+$("newGalleryModal").style.display="none";$("newGalleryName").value="";$("newGalleryDesc").value="";
+await loadGalleries();if(r.gallery)openGallery(r.gallery.id);
+}catch(e){toast("갤러리 생성 실패: "+e.message);}
 };
-
 $("galleryEditBtn").onclick=editGallery;
 $("writeBtn").onclick=()=>editPost();
-
-document.querySelectorAll(".tabs button").forEach(b=>{
- b.onclick=()=>{
-  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  currentTab=b.dataset.tab;
-  currentPage=1;
-  currentPost=null;
-  renderGallery();
- };
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");currentTab=b.dataset.tab;currentPage=1;currentPost=null;renderGallery();
 });
-
-function doSearch(){
- searchState={q:$("searchQuery").value,type:$("searchType").value};
- currentPage=1;
- currentPost=null;
- renderGallery();
-}
-
+function doSearch(){searchState={q:$("searchQuery").value,type:$("searchType").value};currentPage=1;currentPost=null;renderGallery()}
 $("searchBtn").onclick=doSearch;
-$("searchQuery").addEventListener("keydown",e=>{
- if(e.key==="Enter")doSearch();
-});
-
-$("copyViewerBtn").onclick=async()=>{
- if(!activeGallery)return;
- const link=viewerUrl(activeGallery.id);
- try{
-  await navigator.clipboard.writeText(link);
-  toast("뷰어 링크를 복사했습니다.");
- }catch(e){
-  prompt("아래 링크를 복사하세요.",link);
- }
+$("searchQuery").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
+$("copyViewerBtn").onclick=()=>{
+if(activeGallery)navigator.clipboard.writeText(viewerUrl(activeGallery.id)).then(()=>toast("뷰어 링크를 복사했습니다.")).catch(()=>toast(viewerUrl(activeGallery.id)));
 };
-
-window.addEventListener("popstate",()=>{
- viewerMode=new URLSearchParams(location.search).get("view")==="1";
- const id=galleryIdFromUrl();
- if(id)openGallery(id);
- else goHome();
-});
-
+window.addEventListener("popstate",()=>{const id=galleryIdFromUrl();if(id)openGallery(id);else goHome()});
 async function init(){
- const saved=adminPw();
- if(saved&&!viewerMode){
-  try{
-   const r=await api("verify_password",{password:saved});
-   isAdmin=!!r.ok;
-  }catch(e){isAdmin=false;}
- }
- await loadGalleries();
- const id=galleryIdFromUrl();
- if(id)await openGallery(id);
+const saved=adminPw();
+if(saved&&!isViewerLink()){try{const r=await api("verify_password",{password:saved});isAdmin=!!r.ok;}catch(e){isAdmin=false;}}
+await loadGalleries();renderGalleries();
+const id=galleryIdFromUrl();if(id)await openGallery(id);
 }
-
 init();
 </script>
 </body>
